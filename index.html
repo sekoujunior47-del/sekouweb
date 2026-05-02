@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="SekouWeb — Sites web pour lounges, restos & spots. Voir mes démos.">
+<title>SekouWeb · Sites web pour commerces</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0A0E1A;
+    --bg-card: #131826;
+    --bg-card-hover: #1A2138;
+    --violet: #7C3AED;
+    --cyan: #06B6D4;
+    --gold: #FBBF24;
+    --green: #10B981;
+    --pink: #EC4899;
+    --text: #FFFFFF;
+    --text-muted: #94A3B8;
+    --border: rgba(124, 58, 237, 0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+    background-image:
+      radial-gradient(at 20% 0%, rgba(124, 58, 237, 0.15) 0%, transparent 50%),
+      radial-gradient(at 80% 100%, rgba(6, 182, 212, 0.12) 0%, transparent 50%);
+    background-attachment: fixed;
+  }
+
+  .container {
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 40px 20px 60px;
+  }
+
+  /* ========== HEADER PROFIL ========== */
+  .profile {
+    text-align: center;
+    margin-bottom: 40px;
+    animation: fadeInUp 0.6s ease;
+  }
+
+  .avatar {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    margin: 0 auto 18px;
+    background: linear-gradient(135deg, var(--violet), var(--cyan));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    font-weight: 900;
+    letter-spacing: -2px;
+    color: white;
+    box-shadow: 0 12px 40px rgba(124, 58, 237, 0.4);
+    border: 3px solid var(--bg);
+    position: relative;
+  }
+  .avatar::after {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--violet), var(--cyan));
+    z-index: -1;
+    filter: blur(8px);
+    opacity: 0.5;
+  }
+
+  h1 {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 4px;
+    letter-spacing: -0.5px;
+  }
+
+  .handle {
+    color: var(--text-muted);
+    font-size: 15px;
+    margin-bottom: 16px;
+  }
+
+  .bio {
+    color: var(--text-muted);
+    font-size: 15px;
+    max-width: 400px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .bio strong { color: var(--text); font-weight: 600; }
+
+  /* ========== STATS ========== */
+  .stats-row {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin: 24px 0 32px;
+    padding: 16px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-value {
+    font-size: 18px;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--violet), var(--cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  /* ========== SECTION TITLE ========== */
+  .section-title {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin: 28px 0 14px;
+    text-align: center;
+  }
+
+  /* ========== DEMO CARDS ========== */
+  .demos {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .demo-card {
+    background: var(--bg-card);
+    border-radius: 18px;
+    padding: 22px;
+    text-decoration: none;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    border: 1px solid var(--border);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .demo-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--violet), var(--cyan));
+  }
+
+  .demo-card:hover {
+    background: var(--bg-card-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(124, 58, 237, 0.2);
+  }
+
+  .demo-icon {
+    font-size: 32px;
+    flex-shrink: 0;
+    width: 60px;
+    height: 60px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(124, 58, 237, 0.15);
+  }
+
+  .demo-card.lounge .demo-icon {
+    background: linear-gradient(135deg, rgba(212, 165, 116, 0.2), rgba(180, 137, 90, 0.2));
+  }
+
+  .demo-info {
+    flex: 1;
+  }
+
+  .demo-name {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+
+  .demo-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .demo-arrow {
+    font-size: 20px;
+    color: var(--text-muted);
+    flex-shrink: 0;
+    transition: transform 0.3s, color 0.3s;
+  }
+
+  .demo-card:hover .demo-arrow {
+    transform: translateX(4px);
+    color: var(--violet);
+  }
+
+  /* ========== CTA Buttons ========== */
+  .ctas {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  .cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px;
+    border-radius: 14px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    transition: all 0.2s;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text);
+  }
+
+  .cta:hover {
+    transform: translateY(-2px);
+    border-color: var(--violet);
+  }
+
+  .cta.primary {
+    background: linear-gradient(135deg, var(--violet), var(--cyan));
+    border: none;
+    color: white;
+  }
+
+  .cta.primary:hover {
+    box-shadow: 0 12px 30px rgba(124, 58, 237, 0.4);
+  }
+
+  .cta.whatsapp {
+    background: #25D366;
+    border: none;
+    color: white;
+  }
+
+  .cta.whatsapp:hover {
+    background: #1DA851;
+    box-shadow: 0 12px 30px rgba(37, 211, 102, 0.3);
+  }
+
+  /* ========== INFO BLOCK ========== */
+  .info-block {
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.1), rgba(6, 182, 212, 0.1));
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 22px;
+    margin-top: 28px;
+    text-align: center;
+  }
+
+  .info-block-icon {
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+
+  .info-block h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .info-block p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  .info-block strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  /* ========== FOOTER ========== */
+  footer {
+    text-align: center;
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-text {
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* ========== ANIMATIONS ========== */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate-in {
+    animation: fadeInUp 0.6s ease backwards;
+  }
+
+  .animate-in:nth-child(1) { animation-delay: 0.05s; }
+  .animate-in:nth-child(2) { animation-delay: 0.1s; }
+  .animate-in:nth-child(3) { animation-delay: 0.15s; }
+  .animate-in:nth-child(4) { animation-delay: 0.2s; }
+  .animate-in:nth-child(5) { animation-delay: 0.25s; }
+  .animate-in:nth-child(6) { animation-delay: 0.3s; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- PROFIL -->
+  <div class="profile">
+    <div class="avatar">SW</div>
+    <h1>Sékou · SekouWeb</h1>
+    <div class="handle">@sekouweb</div>
+    <p class="bio">
+      Je crée des sites web <strong>simples, rapides et modernes</strong> pour les lounges, restos et spots.<br>
+      <strong>À partir de 490€</strong> · Livré en 48h · Mockup gratuit avant tout engagement.
+    </p>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-row">
+    <div class="stat">
+      <div class="stat-value">48h</div>
+      <div class="stat-label">Délai</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">490€</div>
+      <div class="stat-label">À partir de</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">100%</div>
+      <div class="stat-label">Mobile-first</div>
+    </div>
+  </div>
+
+  <!-- DÉMOS -->
+  <div class="section-title animate-in">🎨 Voir mes démos</div>
+
+  <div class="demos">
+    <a href="https://sekoujunior47-del.github.io/demo-restaurant-drancy/" target="_blank" class="demo-card animate-in">
+      <div class="demo-icon">🍽️</div>
+      <div class="demo-info">
+        <div class="demo-name">Démo Restaurant</div>
+        <div class="demo-desc">Le Bistrot du Coin · Menu, photos, réservation</div>
+      </div>
+      <div class="demo-arrow">→</div>
+    </a>
+
+    <a href="https://sekoujunior47-del.github.io/demo-lounge-onyx/" target="_blank" class="demo-card lounge animate-in">
+      <div class="demo-icon">🌃</div>
+      <div class="demo-info">
+        <div class="demo-name">Démo Lounge</div>
+        <div class="demo-desc">Onyx Lounge · Cocktails, chicha, ambiance nocturne</div>
+      </div>
+      <div class="demo-arrow">→</div>
+    </a>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="section-title animate-in">💬 Me contacter</div>
+
+  <div class="ctas">
+    <a href="https://wa.me/33123456789?text=Bonjour%20S%C3%A9kou%2C%20j%27ai%20un%20projet%20de%20site%20web" target="_blank" class="cta whatsapp animate-in">
+      <span>💬</span>
+      <span>WhatsApp direct</span>
+    </a>
+
+    <a href="https://instagram.com/sekouweb" target="_blank" class="cta primary animate-in">
+      <span>📸</span>
+      <span>DM sur Instagram</span>
+    </a>
+
+    <a href="mailto:sekouweb93@gmail.com?subject=Projet%20site%20web&body=Bonjour%20S%C3%A9kou%2C%0A%0AJ%27ai%20un%20projet%20de%20site%20web%20pour%20mon%20commerce." class="cta animate-in">
+      <span>✉️</span>
+      <span>sekouweb93@gmail.com</span>
+    </a>
+  </div>
+
+  <!-- INFO BLOCK -->
+  <div class="info-block animate-in">
+    <div class="info-block-icon">🎁</div>
+    <h3>Mockup gratuit · Sans engagement</h3>
+    <p>
+      Avant tout paiement, je vous envoie <strong>un aperçu de votre futur site</strong>. Si ça vous plaît pas, vous payez rien.
+    </p>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p class="footer-text">SekouWeb · Drancy & IDF · 2026</p>
+  </footer>
+
+</div>
+
+</body>
+</html>
